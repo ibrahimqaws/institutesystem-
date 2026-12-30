@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+    direction: rtl;
+}
+
+body {
+    font-size: 1.1875rem;
+    line-height: 1.85rem;
+    background-color: theme('colors.edu.50');
+    color: theme('colors.ink.DEFAULT');
+}
+
+::selection {
+    background: theme('colors.edu.200');
+    color: theme('colors.edu.900');
+}
+
+/* تركيز لوحة المفاتيح ظاهر بلون العلامة */
+:focus-visible {
+    outline: 2px solid theme('colors.edu.600');
+    outline-offset: 2px;
+}
+
+/* حقول الأرقام والتواريخ والبريد تبقى LTR داخل الواجهة العربية */
+input[type='email'],
+input[type='number'],
+input[type='date'],
+input[type='time'],
+input[type='tel'] {
+    text-align: right;
+}
+input[type='email'],
+input[type='tel'] {
+    direction: ltr;
+}
+
+@layer components {
+    /* الخط الأخضر المرسوم يدوياً تحت كلمة العنوان (كما في عنوان قالب EduLe) */
+    .edu-underline {
+        position: relative;
+        display: inline-block;
+        color: theme('colors.edu.600');
+    }
+
+    /* شريط أخضر فاتح مدور (شريط الفلاتر/البحث، وبطاقات التذييل) */
+    .edu-bar {
+        @apply rounded-xl bg-edu-100 p-3 sm:p-4;
+    }
+}
+
+/* احترام تفضيل تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

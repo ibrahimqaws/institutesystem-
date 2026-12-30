@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title inertia>{{ config('app.name', 'منارة') }}</title>
+        <meta name="description" content="منارة: نظام إدارة المعاهد التعليمية، نضيء دربك بالمعرفة">
+        <meta name="theme-color" content="#1E2A3A">
+        <link rel="icon" href="/favicon-64.png" type="image/png">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+        <!-- الخط العربي: Cairo (يوجد احتياط بخطوط النظام في tailwind.config.js) -->
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=cairo:400,500,600,700,800,900&display=swap" rel="stylesheet" />
+
+        <!-- Scripts -->
+        @routes
+        @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.vue"])
+        @inertiaHead
+    </head>
+    <body class="font-sans antialiased bg-edu-50 text-ink">
+        @inertia
+    </body>
+</html>
